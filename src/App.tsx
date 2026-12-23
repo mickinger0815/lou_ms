@@ -22,6 +22,7 @@ import { CrosswordPuzzle } from './components/CrosswordPuzzle';
 import { TechMcqQuiz } from './components/TechMcqQuiz';
 import { DrivingExamQuiz } from './components/DrivingExamQuiz';
 import { YesNoQuiz } from './components/YesNoQuiz';
+import { InstantSolvePage } from './components/InstantSolvePage';
 import { PlaceholderPage } from './components/PlaceholderPage';
 
 export default function App() {
@@ -124,7 +125,7 @@ export default function App() {
                       </span>
                     </span>
                   </div>
-                ) : (
+                ) : activePage.kind === 'instant' ? null : (
                   <div className="flex items-center gap-3 text-xs text-[#525B6B] sm:text-sm">
                     <span className="font-medium text-[#14181F] tabular-nums">
                       {activeAttemptStatus.remainingAttempts} /{' '}
@@ -257,6 +258,16 @@ export default function App() {
               onSubmitAttempt={(isCorrect) =>
                 recordAttempt(activePage.id, isCorrect)
               }
+              onGoToNextPage={handleGoToNextPage}
+            />
+          )}
+
+          {activePage.kind === 'instant' && (
+            <InstantSolvePage
+              pageId={activePage.id}
+              keyChar={activePage.keyChar}
+              solved={activeSolved}
+              onSolve={() => recordAttempt(activePage.id, true)}
               onGoToNextPage={handleGoToNextPage}
             />
           )}

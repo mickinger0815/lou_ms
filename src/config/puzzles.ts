@@ -18,6 +18,7 @@ export type PuzzleKind =
   | 'teneriffa'
   | 'yesno'
   | 'youth'
+  | 'instant'
   | 'placeholder';
 
 export interface PuzzlePageConfig {
@@ -96,12 +97,12 @@ export const PUZZLE_PAGES: PuzzlePageConfig[] = [
   },
   {
     id: 7,
-    title: 'Rätsel 07 — In Vorbereitung',
-    shortTitle: 'Rätsel 07',
-    category: 'Platzhalter · Folgt später',
-    subtitle: 'Dieser Slot ist bereits für die siebte Rätselseite vorbereitet und schaltet Position 7 im Schlüssel frei.',
-    kind: 'placeholder',
-    status: 'upcoming',
+    title: 'Direkt-Freischaltung',
+    shortTitle: 'Direkt lösen',
+    category: 'Ein-Klick-Station',
+    subtitle: 'Ein einziger Klick genügt, um diese Seite automatisch zu lösen und Zeichen 7 freizuschalten.',
+    kind: 'instant',
+    status: 'ready',
     keyChar: KEY_CHARS[6],
   },
   {
