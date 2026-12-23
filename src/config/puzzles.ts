@@ -10,7 +10,14 @@ export const SECRET_KEY = 'SYSADMIN42';
 export const ATTEMPT_WINDOW_MS = 30 * 60 * 1000; // 30 Minuten
 export const MAX_WRONG_ATTEMPTS = 3;
 
-export type PuzzleKind = 'crossword' | 'mcq' | 'driving' | 'placeholder';
+export type PuzzleKind =
+  | 'crossword'
+  | 'mcq'
+  | 'driving'
+  | 'teneriffa'
+  | 'yesno'
+  | 'youth'
+  | 'placeholder';
 
 export interface PuzzlePageConfig {
   id: number; // 1..10
@@ -51,39 +58,39 @@ export const PUZZLE_PAGES: PuzzlePageConfig[] = [
     title: 'Theoretische Fahrprüfung (Klasse B)',
     shortTitle: 'Fahrprüfung',
     category: 'Pkw-Theorie · 5 Fragen',
-    subtitle: 'Beantworte alle 5 amtlichen Theoriefragen. Wie in der echten Prüfung können mehrere Antworten zutreffen.',
+    subtitle: 'Beantworte alle 5 amtlichen Theoriefragen — je nach Frage mit Einfach- oder Mehrfachauswahl.',
     kind: 'driving',
     status: 'ready',
     keyChar: KEY_CHARS[2],
   },
   {
     id: 4,
-    title: 'Rätsel 04 — In Vorbereitung',
-    shortTitle: 'Rätsel 04',
-    category: 'Platzhalter · Folgt später',
-    subtitle: 'Dieser Slot ist bereits für die vierte Rätselseite vorbereitet und schaltet Position 4 im Schlüssel frei.',
-    kind: 'placeholder',
-    status: 'upcoming',
+    title: 'Inselwissen Teneriffa',
+    shortTitle: 'Teneriffa',
+    category: 'Multiple-Choice · 5 Fragen',
+    subtitle: 'Teste dein Wissen über die größte Insel der Kanaren — jeweils eine Antwort ist richtig.',
+    kind: 'teneriffa',
+    status: 'ready',
     keyChar: KEY_CHARS[3],
   },
   {
     id: 5,
-    title: 'Rätsel 05 — In Vorbereitung',
-    shortTitle: 'Rätsel 05',
-    category: 'Platzhalter · Folgt später',
-    subtitle: 'Dieser Slot ist bereits für die fünfte Rätselseite vorbereitet und schaltet Position 5 im Schlüssel frei.',
-    kind: 'placeholder',
-    status: 'upcoming',
+    title: 'Allgemeinwissen 2025–2026',
+    shortTitle: 'Ja / Nein',
+    category: 'Ja / Nein · 10 Fragen',
+    subtitle: 'Stimmt die Aussage aus den Jahren 2025 und 2026? Wähle jeweils Ja oder Nein.',
+    kind: 'yesno',
+    status: 'ready',
     keyChar: KEY_CHARS[4],
   },
   {
     id: 6,
-    title: 'Rätsel 06 — In Vorbereitung',
-    shortTitle: 'Rätsel 06',
-    category: 'Platzhalter · Folgt später',
-    subtitle: 'Dieser Slot ist bereits für die sechste Rätselseite vorbereitet und schaltet Position 6 im Schlüssel frei.',
-    kind: 'placeholder',
-    status: 'upcoming',
+    title: 'Worte der Jugend',
+    shortTitle: 'Jugendwörter',
+    category: 'Multiple-Choice · 5 Fragen',
+    subtitle: 'Kennst du die Bedeutung aktueller Jugendwörter? Pro Frage ist genau eine der vier Optionen richtig.',
+    kind: 'youth',
+    status: 'ready',
     keyChar: KEY_CHARS[5],
   },
   {
@@ -427,3 +434,223 @@ export const DRIVING_QUESTIONS: DrivingQuestion[] = [
     correctOptionIds: ['a', 'b'],
   },
 ];
+
+/* ==========================================================================
+   SEITE 4: 5 FRAGEN ZU TENERIFFA (EINFACHAUSWAHL / RADIOBUTTONS)
+   ========================================================================== */
+
+export const TENERIFFA_QUESTIONS: McqQuestion[] = [
+  {
+    id: 'teneriffa-1',
+    topic: 'Größe',
+    question: 'Welche Aussage zur Größe von Teneriffa trifft zu?',
+    options: [
+      { id: 'a', label: 'Sie ist die größte Insel der Kanaren.' },
+      { id: 'b', label: 'Sie ist die zweitgrößte Insel hinter Gran Canaria.' },
+      { id: 'c', label: 'Sie ist die kleinste der sieben kanarischen Hauptinseln.' },
+      { id: 'd', label: 'Sie ist flächenmäßig genau halb so groß wie Fuerteventura.' },
+    ],
+    correctOptionId: 'a',
+  },
+  {
+    id: 'teneriffa-2',
+    topic: 'Bevölkerung',
+    question: 'Wie viele Einwohner leben ungefähr dauerhaft auf Teneriffa?',
+    options: [
+      { id: 'a', label: 'Etwa 150.000 Einwohner' },
+      { id: 'b', label: 'Etwa 420.000 Einwohner' },
+      { id: 'c', label: 'Fast eine Million Einwohner' },
+      { id: 'd', label: 'Über drei Millionen Einwohner' },
+    ],
+    correctOptionId: 'c',
+  },
+  {
+    id: 'teneriffa-3',
+    topic: 'Entstehung & Alter',
+    question: 'Wie alt ist Teneriffa geologisch gesehen ungefähr?',
+    options: [
+      { id: 'a', label: 'Etwa zwei Millionen Jahre alt' },
+      { id: 'b', label: 'Etwa zwölf Millionen Jahre alt' },
+      { id: 'c', label: 'Etwa 65 Millionen Jahre alt' },
+      { id: 'd', label: 'Etwa 250 Millionen Jahre alt' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'teneriffa-4',
+    topic: 'Geografie',
+    question: 'Wie heißt der 3.718 Meter hohe Vulkan im Zentrum Teneriffas und zugleich höchste Berg Spaniens?',
+    options: [
+      { id: 'a', label: 'Roque de los Muchachos' },
+      { id: 'b', label: 'Pico de las Nieves' },
+      { id: 'c', label: 'Pico del Teide' },
+      { id: 'd', label: 'Montaña de Timanfaya' },
+    ],
+    correctOptionId: 'c',
+  },
+  {
+    id: 'teneriffa-5',
+    topic: 'Hauptstadt',
+    question: 'Welche Stadt ist die Hauptstadt der Insel Teneriffa?',
+    options: [
+      { id: 'a', label: 'Las Palmas de Gran Canaria' },
+      { id: 'b', label: 'Santa Cruz de Tenerife' },
+      { id: 'c', label: 'Puerto de la Cruz' },
+      { id: 'd', label: 'Los Cristianos' },
+    ],
+    correctOptionId: 'b',
+  },
+];
+
+/* ==========================================================================
+   SEITE 5: 10 JA/NEIN-FRAGEN ALLGEMEINWISSEN AUS 2025 BIS 2026
+   ========================================================================== */
+
+export interface YesNoQuestion {
+  id: string;
+  year: string;
+  topic: string;
+  statement: string;
+  correctAnswer: 'ja' | 'nein';
+}
+
+export const YES_NO_2025_2026_QUESTIONS: YesNoQuestion[] = [
+  {
+    id: 'news-2526-1',
+    year: '2025',
+    topic: 'Politik',
+    statement: 'Fand die vorgezogene Bundestagswahl in Deutschland im Februar 2025 statt?',
+    correctAnswer: 'ja',
+  },
+  {
+    id: 'news-2526-2',
+    year: '2025',
+    topic: 'Europa',
+    statement: 'Wurden Bulgarien und Rumänien am 1. Januar 2025 Vollmitglieder des Schengen-Raums?',
+    correctAnswer: 'ja',
+  },
+  {
+    id: 'news-2526-3',
+    year: '2026',
+    topic: 'Sport',
+    statement: 'Fanden die Olympischen Winterspiele 2026 in Norwegen statt?',
+    correctAnswer: 'nein',
+  },
+  {
+    id: 'news-2526-4',
+    year: '2026',
+    topic: 'Sport',
+    statement: 'Wurde die Fußball-Weltmeisterschaft der Männer 2026 gemeinsam in den USA, Kanada und Mexiko ausgetragen?',
+    correctAnswer: 'ja',
+  },
+  {
+    id: 'news-2526-5',
+    year: '2025',
+    topic: 'Politik',
+    statement: 'Wurde Friedrich Merz im Mai 2025 zum deutschen Bundeskanzler gewählt?',
+    correctAnswer: 'ja',
+  },
+  {
+    id: 'news-2526-6',
+    year: '2026',
+    topic: 'Alltag & Mobilität',
+    statement: 'Sank der Preis für das Deutschlandticket zum 1. Januar 2026 wieder unter 50 Euro pro Monat?',
+    correctAnswer: 'nein',
+  },
+  {
+    id: 'news-2526-7',
+    year: '2026',
+    topic: 'Raumfahrt',
+    statement: 'Umrundeten Astronauten im Jahr 2026 im Rahmen der Mission Artemis 2 erstmals seit 1972 wieder den Mond?',
+    correctAnswer: 'ja',
+  },
+  {
+    id: 'news-2526-8',
+    year: '2026',
+    topic: 'Sport',
+    statement: 'Gewann die deutsche Fußball-Nationalmannschaft den Weltmeistertitel bei der WM 2026?',
+    correctAnswer: 'nein',
+  },
+  {
+    id: 'news-2526-9',
+    year: '2025',
+    topic: 'Weltgeschehen',
+    statement: 'Trat Donald Trump im Januar 2025 seine zweite Amtszeit als Präsident der Vereinigten Staaten an?',
+    correctAnswer: 'ja',
+  },
+  {
+    id: 'news-2526-10',
+    year: '2026',
+    topic: 'Wirtschaft',
+    statement: 'Lag der gesetzliche Mindestlohn in Deutschland auch im Jahr 2026 noch unter 12 Euro pro Stunde?',
+    correctAnswer: 'nein',
+  },
+];
+
+/* ==========================================================================
+   SEITE 6: 5 FRAGEN ZU WORTEN DER JUGEND (4 OPTIONEN, RADIOBUTTONS)
+   ========================================================================== */
+
+export const YOUTH_WORDS_QUESTIONS: McqQuestion[] = [
+  {
+    id: 'jugend-1',
+    topic: 'Jugendwort 2026',
+    question: 'Was bedeutet der Begriff „Ragebait“ (Jugendwort des Jahres 2026)?',
+    options: [
+      { id: 'a', label: 'Ein besonders spannendes Finale in einem Videospiel' },
+      { id: 'b', label: 'Inhalte, die absichtlich provozieren, um Wut und viele Reaktionen auszulösen' },
+      { id: 'c', label: 'Eine bewusste Auszeit von Smartphone und sozialen Netzwerken' },
+      { id: 'd', label: 'Ein geheimer Gutschein-Code für Online-Shops' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'jugend-2',
+    topic: 'Jugendwort 2025',
+    question: 'Wie wird der Ausdruck „Das crazy“ (Jugendwort des Jahres 2025) typischerweise eingesetzt?',
+    options: [
+      { id: 'a', label: 'Als strenge Warnung vor einer gefährlichen Situation' },
+      { id: 'b', label: 'Als universelle, knappe Reaktion, wenn man überrascht oder sprachlos ist bzw. das Gespräch locker weiterführt' },
+      { id: 'c', label: 'Als Bezeichnung für eine besonders schwierige Klassenarbeit' },
+      { id: 'd', label: 'Als formelle Verabschiedung unter Lehrkräften' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'jugend-3',
+    topic: 'Jugendsprache',
+    question: 'Was ist gemeint, wenn Jugendliche einen Film, Song oder Moment als „Peak“ bezeichnen?',
+    options: [
+      { id: 'a', label: 'Etwas ist überbewertet und eher langweilig' },
+      { id: 'b', label: 'Etwas ist der absolute Höhepunkt oder „das Beste vom Besten“' },
+      { id: 'c', label: 'Etwas wurde kurzfristig abgesagt' },
+      { id: 'd', label: 'Etwas wirkt unangenehm oder peinlich' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'jugend-4',
+    topic: 'Jugendsprache',
+    question: 'Wofür steht der Ausdruck „Crashout“ in der Jugendsprache?',
+    options: [
+      { id: 'a', label: 'Komplett die Fassung verlieren, ausrasten oder völlig überreagieren' },
+      { id: 'b', label: 'Ein unerwarteter Neustart eines Smartphones nach einem Update' },
+      { id: 'c', label: 'Eine besonders gelungene Überraschungsfeier' },
+      { id: 'd', label: 'Am Wochenende besonders lange auszuschlafen' },
+    ],
+    correctOptionId: 'a',
+  },
+  {
+    id: 'jugend-5',
+    topic: 'Jugendsprache',
+    question: 'Welche Bedeutung hat der Zusatz „Checkst du?“ am Ende einer Aussage?',
+    options: [
+      { id: 'a', label: '„Hast du das Geld schon überwiesen?“' },
+      { id: 'b', label: '„Verstehst du, was ich meine?“' },
+      { id: 'c', label: '„Kommst du heute Nachmittag noch vorbei?“' },
+      { id: 'd', label: '„Hast du das schon im Internet nachgeschlagen?“' },
+    ],
+    correctOptionId: 'b',
+  },
+];
+

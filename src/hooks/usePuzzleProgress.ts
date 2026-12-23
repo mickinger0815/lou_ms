@@ -195,22 +195,34 @@ export function usePuzzleProgress() {
     }));
   }, []);
 
-  const toggleDrivingOption = useCallback((questionId: string, optionId: string) => {
-    setState((prev) => {
-      const current = prev.drafts.driving[questionId] ?? [];
-      const exists = current.includes(optionId);
-      const next = exists
-        ? current.filter((id) => id !== optionId)
-        : [...current, optionId].sort();
-      return {
-        ...prev,
-        drafts: {
-          ...prev.drafts,
-          driving: { ...prev.drafts.driving, [questionId]: next },
-        },
-      };
-    });
-  }, []);
+  const toggleDrivingOption = useCallback(
+    (questionId: string, optionId: string, singleChoice = false) => {
+      setState((prev) => {
+        if (singleChoice) {
+          return {
+            ...prev,
+            drafts: {
+              ...prev.drafts,
+              driving: { ...prev.drafts.driving, [questionId]: [optionId] },
+            },
+          };
+        }
+        const current = prev.drafts.driving[questionId] ?? [];
+        const exists = current.includes(optionId);
+        const next = exists
+          ? current.filter((id) => id !== optionId)
+          : [...current, optionId].sort();
+        return {
+          ...prev,
+          drafts: {
+            ...prev.drafts,
+            driving: { ...prev.drafts.driving, [questionId]: next },
+          },
+        };
+      });
+    },
+    []
+  );
 
   const recordAttempt = useCallback(
     (pageId: number, isCorrect: boolean): { accepted: boolean; status: PageAttemptStatus } => {

@@ -10,7 +10,11 @@ interface DrivingExamQuizProps {
   solved: boolean;
   draft: Record<string, string[]>;
   attemptStatus: PageAttemptStatus;
-  onToggleOption: (questionId: string, optionId: string) => void;
+  onToggleOption: (
+    questionId: string,
+    optionId: string,
+    singleChoice: boolean
+  ) => void;
   onSubmitAttempt: (isCorrect: boolean) => { accepted: boolean };
   onGoToNextPage: () => void;
 }
@@ -69,7 +73,7 @@ export function DrivingExamQuiz({
     onSubmitAttempt(false);
     setFeedback({
       type: 'error',
-      message: `${correctCount} von ${DRIVING_QUESTIONS.length} Prüfungsfragen sind vollständig richtig. Beachte, dass auch mehrere Antworten zutreffen können.`,
+      message: `${correctCount} von ${DRIVING_QUESTIONS.length} Prüfungsfragen sind vollständig richtig. Prüfe deine Antworten und versuche es erneut.`,
     });
   };
 
@@ -77,7 +81,7 @@ export function DrivingExamQuiz({
     <div className="mx-auto max-w-3xl">
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[#525B6B]">
         <span>
-          Mehrfachauswahl — pro Frage können eine oder mehrere Antworten zutreffen
+          Runde Felder: eine Antwort · Eckige Felder: mehrere Antworten möglich
         </span>
         <span className="font-medium text-[#14181F] tabular-nums">
           {solved ? DRIVING_QUESTIONS.length : answeredCount} /{' '}
@@ -87,6 +91,7 @@ export function DrivingExamQuiz({
 
       <div className="space-y-6">
         {DRIVING_QUESTIONS.map((q) => {
+          const isSingleChoice = q.correctOptionIds.length === 1;
           const selectedIds = solved ? q.correctOptionIds : draft[q.id] ?? [];
 
           return (
@@ -95,17 +100,25 @@ export function DrivingExamQuiz({
               className="rounded-xl border border-[#E2E5EA] bg-white p-5 sm:p-6"
             >
               <legend className="sr-only">{q.question}</legend>
-              <div className="mb-1.5 flex items-center gap-2 text-xs text-[#525B6B]">
+              <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs text-[#525B6B]">
                 <span className="font-mono font-medium">{q.code}</span>
                 <span aria-hidden="true">·</span>
                 <span>{q.topic}</span>
+                <span aria-hidden="true">·</span>
+                <span>
+                  {isSingleChoice ? 'Eine Antwort' : 'Mehrere Antworten'}
+                </span>
               </div>
 
               <p className="mb-4 text-base font-medium leading-relaxed text-[#14181F]">
                 {q.question}
               </p>
 
-              <div className="space-y-2.5">
+              <div
+                className="space-y-2.5"
+                role={isSingleChoice ? 'radiogroup' : 'group'}
+                aria-label={q.question}
+              >
                 {q.options.map((opt) => {
                   const isChecked = selectedIds.includes(opt.id);
 
@@ -113,11 +126,11 @@ export function DrivingExamQuiz({
                     <button
                       key={opt.id}
                       type="button"
-                      role="checkbox"
+                      role={isSingleChoice ? 'radio' : 'checkbox'}
                       aria-checked={isChecked}
                       disabled={solved}
                       onClick={() => {
-                        onToggleOption(q.id, opt.id);
+                        onToggleOption(q.id, opt.id, isSingleChoice);
                         setFeedback(null);
                       }}
                       className={`flex min-h-[48px] w-full items-center gap-3.5 rounded-lg border px-4 py-3 text-left text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 ${
@@ -130,18 +143,37 @@ export function DrivingExamQuiz({
                               : 'border-[#E2E5EA] bg-[#FFFFFF] text-[#14181F] hover:border-[#B6BDC9] hover:bg-[#F7F7F4]'
                       }`}
                     >
-                      <span
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
-                          solved && isChecked
-                            ? 'border-[#047857] bg-[#047857] text-white'
-                            : isChecked
-                              ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
-                              : 'border-[#B6BDC9] bg-white'
-                        }`}
-                        aria-hidden="true"
-                      >
-                        {isChecked && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-                      </span>
+                      {isSingleChoice ? (
+                        <span
+                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                            solved && isChecked
+                              ? 'border-[#047857] bg-[#047857]'
+                              : isChecked
+                                ? 'border-[#1D4ED8] bg-[#1D4ED8]'
+                                : 'border-[#B6BDC9] bg-white'
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {isChecked && (
+                            <span className="h-2 w-2 rounded-full bg-white" />
+                          )}
+                        </span>
+                      ) : (
+                        <span
+                          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-[5px] border transition-colors ${
+                            solved && isChecked
+                              ? 'border-[#047857] bg-[#047857] text-white'
+                              : isChecked
+                                ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                                : 'border-[#B6BDC9] bg-white'
+                          }`}
+                          aria-hidden="true"
+                        >
+                          {isChecked && (
+                            <Check className="h-3.5 w-3.5 stroke-[3]" />
+                          )}
+                        </span>
+                      )}
                       <span className="leading-snug">{opt.label}</span>
                     </button>
                   );

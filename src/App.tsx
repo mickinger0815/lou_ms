@@ -8,6 +8,10 @@ import {
   ATTEMPT_WINDOW_MS,
   MAX_WRONG_ATTEMPTS,
   PUZZLE_PAGES,
+  TECH_QUIZ_QUESTIONS,
+  TENERIFFA_QUESTIONS,
+  YES_NO_2025_2026_QUESTIONS,
+  YOUTH_WORDS_QUESTIONS,
 } from './config/puzzles';
 import {
   formatCountdown,
@@ -17,6 +21,7 @@ import { HeaderProgress } from './components/HeaderProgress';
 import { CrosswordPuzzle } from './components/CrosswordPuzzle';
 import { TechMcqQuiz } from './components/TechMcqQuiz';
 import { DrivingExamQuiz } from './components/DrivingExamQuiz';
+import { YesNoQuiz } from './components/YesNoQuiz';
 import { PlaceholderPage } from './components/PlaceholderPage';
 
 export default function App() {
@@ -39,6 +44,9 @@ export default function App() {
   const activePageProgress = state.pages[activePage.id];
   const activeSolved = Boolean(activePageProgress?.solved);
   const activeAttemptStatus = getAttemptStatus(activePage.id);
+
+  const readyCount = PUZZLE_PAGES.filter((p) => p.status === 'ready').length;
+  const upcomingCount = PUZZLE_PAGES.length - readyCount;
 
   const handleGoToNextPage = () => {
     if (activePage.id < PUZZLE_PAGES.length) {
@@ -172,9 +180,11 @@ export default function App() {
 
           {activePage.kind === 'mcq' && (
             <TechMcqQuiz
+              key={activePage.id}
               pageId={activePage.id}
               keyChar={activePage.keyChar}
               solved={activeSolved}
+              questions={TECH_QUIZ_QUESTIONS}
               draft={state.drafts.mcq}
               attemptStatus={activeAttemptStatus}
               onSelectOption={updateMcqDraft}
@@ -200,6 +210,57 @@ export default function App() {
             />
           )}
 
+          {activePage.kind === 'teneriffa' && (
+            <TechMcqQuiz
+              key={activePage.id}
+              pageId={activePage.id}
+              keyChar={activePage.keyChar}
+              solved={activeSolved}
+              questions={TENERIFFA_QUESTIONS}
+              draft={state.drafts.mcq}
+              attemptStatus={activeAttemptStatus}
+              onSelectOption={updateMcqDraft}
+              onSubmitAttempt={(isCorrect) =>
+                recordAttempt(activePage.id, isCorrect)
+              }
+              onGoToNextPage={handleGoToNextPage}
+            />
+          )}
+
+          {activePage.kind === 'yesno' && (
+            <YesNoQuiz
+              key={activePage.id}
+              pageId={activePage.id}
+              keyChar={activePage.keyChar}
+              solved={activeSolved}
+              questions={YES_NO_2025_2026_QUESTIONS}
+              draft={state.drafts.mcq}
+              attemptStatus={activeAttemptStatus}
+              onSelectAnswer={updateMcqDraft}
+              onSubmitAttempt={(isCorrect) =>
+                recordAttempt(activePage.id, isCorrect)
+              }
+              onGoToNextPage={handleGoToNextPage}
+            />
+          )}
+
+          {activePage.kind === 'youth' && (
+            <TechMcqQuiz
+              key={activePage.id}
+              pageId={activePage.id}
+              keyChar={activePage.keyChar}
+              solved={activeSolved}
+              questions={YOUTH_WORDS_QUESTIONS}
+              draft={state.drafts.mcq}
+              attemptStatus={activeAttemptStatus}
+              onSelectOption={updateMcqDraft}
+              onSubmitAttempt={(isCorrect) =>
+                recordAttempt(activePage.id, isCorrect)
+              }
+              onGoToNextPage={handleGoToNextPage}
+            />
+          )}
+
           {activePage.kind === 'placeholder' && (
             <PlaceholderPage
               page={activePage}
@@ -217,7 +278,7 @@ export default function App() {
             gespeichert.
           </span>
           <span className="tabular-nums">
-            Seiten 01–03 aktiv · Seiten 04–10 vorbereitet
+            {readyCount} Seiten aktiv · {upcomingCount} Seiten vorbereitet
           </span>
         </div>
       </footer>

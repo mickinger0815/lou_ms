@@ -1,6 +1,5 @@
 import { useState } from 'react';
-import { Check } from 'lucide-react';
-import { TECH_QUIZ_QUESTIONS } from '../config/puzzles';
+import type { McqQuestion } from '../config/puzzles';
 import type { PageAttemptStatus } from '../hooks/usePuzzleProgress';
 import { PageActionBar, type ValidationFeedback } from './PageActionBar';
 
@@ -8,6 +7,7 @@ interface TechMcqQuizProps {
   pageId: number;
   keyChar: string;
   solved: boolean;
+  questions: McqQuestion[];
   draft: Record<string, string>;
   attemptStatus: PageAttemptStatus;
   onSelectOption: (questionId: string, optionId: string) => void;
@@ -19,6 +19,7 @@ export function TechMcqQuiz({
   pageId,
   keyChar,
   solved,
+  questions,
   draft,
   attemptStatus,
   onSelectOption,
@@ -27,13 +28,13 @@ export function TechMcqQuiz({
 }: TechMcqQuizProps) {
   const [feedback, setFeedback] = useState<ValidationFeedback | null>(null);
 
-  const answeredCount = TECH_QUIZ_QUESTIONS.filter((q) => Boolean(draft[q.id])).length;
+  const answeredCount = questions.filter((q) => Boolean(draft[q.id])).length;
 
   const handleValidate = () => {
     if (solved || attemptStatus.isLocked) return;
 
-    if (answeredCount < TECH_QUIZ_QUESTIONS.length) {
-      const missing = TECH_QUIZ_QUESTIONS.length - answeredCount;
+    if (answeredCount < questions.length) {
+      const missing = questions.length - answeredCount;
       setFeedback({
         type: 'error',
         message: `Bitte beantworte noch ${missing} ${
@@ -44,13 +45,13 @@ export function TechMcqQuiz({
     }
 
     let correctCount = 0;
-    for (const q of TECH_QUIZ_QUESTIONS) {
+    for (const q of questions) {
       if (draft[q.id] === q.correctOptionId) {
         correctCount++;
       }
     }
 
-    if (correctCount === TECH_QUIZ_QUESTIONS.length) {
+    if (correctCount === questions.length) {
       onSubmitAttempt(true);
       setFeedback(null);
       return;
@@ -59,7 +60,7 @@ export function TechMcqQuiz({
     onSubmitAttempt(false);
     setFeedback({
       type: 'error',
-      message: `${correctCount} von ${TECH_QUIZ_QUESTIONS.length} Fragen sind korrekt beantwortet. Prüfe deine Antworten und versuche es erneut.`,
+      message: `${correctCount} von ${questions.length} Fragen sind korrekt beantwortet. Prüfe deine Antworten und versuche es erneut.`,
     });
   };
 
@@ -68,13 +69,13 @@ export function TechMcqQuiz({
       <div className="mb-5 flex items-center justify-between text-xs text-[#525B6B]">
         <span>Einfachauswahl — genau eine Antwort pro Frage ist richtig</span>
         <span className="font-medium text-[#14181F] tabular-nums">
-          {solved ? TECH_QUIZ_QUESTIONS.length : answeredCount} /{' '}
-          {TECH_QUIZ_QUESTIONS.length} beantwortet
+          {solved ? questions.length : answeredCount} / {questions.length}{' '}
+          beantwortet
         </span>
       </div>
 
       <div className="space-y-6">
-        {TECH_QUIZ_QUESTIONS.map((q, index) => {
+        {questions.map((q, index) => {
           const selectedOptionId = solved ? q.correctOptionId : draft[q.id];
 
           return (
@@ -123,14 +124,16 @@ export function TechMcqQuiz({
                       <span
                         className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors ${
                           solved && isSelected
-                            ? 'border-[#047857] bg-[#047857] text-white'
+                            ? 'border-[#047857] bg-[#047857]'
                             : isSelected
-                              ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                              ? 'border-[#1D4ED8] bg-[#1D4ED8]'
                               : 'border-[#B6BDC9] bg-white'
                         }`}
                         aria-hidden="true"
                       >
-                        {isSelected && <Check className="h-3 w-3 stroke-[3]" />}
+                        {isSelected && (
+                          <span className="h-2 w-2 rounded-full bg-white" />
+                        )}
                       </span>
                       <span className="leading-snug">{opt.label}</span>
                     </button>
