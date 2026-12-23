@@ -1,5 +1,9 @@
 import { ArrowLeft, Layers } from 'lucide-react';
-import { PUZZLE_PAGES, type PuzzlePageConfig } from '../config/puzzles';
+import {
+  ATTEMPT_WINDOW_MINUTES,
+  PUZZLE_PAGES,
+  type PuzzlePageConfig,
+} from '../config/puzzles';
 import type { PageProgress } from '../hooks/usePuzzleProgress';
 
 interface PlaceholderPageProps {
@@ -30,7 +34,7 @@ export function PlaceholderPage({
       </h3>
 
       <p className="mx-auto mt-2.5 max-w-md text-sm leading-relaxed text-[#525B6B]">
-        Fortschrittsspeicher, 30-Minuten-Versuchslimit und die automatische
+        Fortschrittsspeicher, {ATTEMPT_WINDOW_MINUTES}-Minuten-Versuchslimit und die automatische
         Eintragung an Position {page.id} des Passworts sind bereits vollständig
         vorbereitet.
       </p>

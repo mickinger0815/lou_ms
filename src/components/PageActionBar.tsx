@@ -6,6 +6,7 @@ import {
   Lock,
 } from 'lucide-react';
 import {
+  ATTEMPT_WINDOW_MINUTES,
   ATTEMPT_WINDOW_MS,
   MAX_WRONG_ATTEMPTS,
   PUZZLE_PAGES,
@@ -124,7 +125,8 @@ export function PageActionBar({
                     Prüfung vorübergehend gesperrt (3 von 3 Fehlversuchen)
                   </p>
                   <p className="mt-0.5 text-sm text-[#525B6B]">
-                    Innerhalb von 30 Minuten sind maximal {MAX_WRONG_ATTEMPTS}{' '}
+                    Innerhalb von {ATTEMPT_WINDOW_MINUTES} Minuten sind maximal{' '}
+                    {MAX_WRONG_ATTEMPTS}{' '}
                     Fehlversuche je Seite erlaubt. Du kannst deine Eingaben
                     bereits überarbeiten, während der Timer läuft.
                   </p>

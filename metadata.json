@@ -1,6 +1,6 @@
 {
   "name": "Schlüsselpfad",
-  "description": "Minimalistische 10-Seiten-Rätsel-App mit lokalem Fortschrittsspeicher, 30-Minuten-Versuchslimit und automatischer 10-stelliger Passwort-Freischaltung.",
+  "description": "Minimalistische 10-Seiten-Rätsel-App mit lokalem Fortschrittsspeicher, 8-Minuten-Versuchslimit und automatischer 10-stelliger Passwort-Freischaltung.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

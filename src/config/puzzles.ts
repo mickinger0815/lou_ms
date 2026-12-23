@@ -7,7 +7,8 @@
  */
 export const SECRET_KEY = 'SYSADMIN42';
 
-export const ATTEMPT_WINDOW_MS = 30 * 60 * 1000; // 30 Minuten
+export const ATTEMPT_WINDOW_MINUTES = 8;
+export const ATTEMPT_WINDOW_MS = ATTEMPT_WINDOW_MINUTES * 60 * 1000; // 8 Minuten
 export const MAX_WRONG_ATTEMPTS = 3;
 
 export type PuzzleKind =
