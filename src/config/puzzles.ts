@@ -5,7 +5,7 @@
  * Ändere einfach den Wert von SECRET_KEY auf ein beliebiges 10-stelliges Wort/Code
  * (genau 10 Zeichen). Position 1 gehört zu Seite 1, Position 2 zu Seite 2 usw.
  */
-export const SECRET_KEY = 'SYSADMIN42';
+export const SECRET_KEY = 'QFR979FHZW';
 
 export const ATTEMPT_WINDOW_MINUTES = 8;
 export const ATTEMPT_WINDOW_MS = ATTEMPT_WINDOW_MINUTES * 60 * 1000; // 8 Minuten
@@ -20,6 +20,8 @@ export type PuzzleKind =
   | 'youth'
   | 'instant'
   | 'vintage'
+  | 'gaming'
+  | 'crypto'
   | 'placeholder';
 
 export interface PuzzlePageConfig {
@@ -118,22 +120,22 @@ export const PUZZLE_PAGES: PuzzlePageConfig[] = [
   },
   {
     id: 9,
-    title: 'Rätsel 09 — In Vorbereitung',
-    shortTitle: 'Rätsel 09',
-    category: 'Platzhalter · Folgt später',
-    subtitle: 'Dieser Slot ist bereits für die neunte Rätselseite vorbereitet und schaltet Position 9 im Schlüssel frei.',
-    kind: 'placeholder',
-    status: 'upcoming',
+    title: 'Gaming & Shooter 2026',
+    shortTitle: 'Gaming',
+    category: 'Multiple-Choice · 5 Fragen',
+    subtitle: 'Beantworte 5 Fragen rund um PC-Steuerung und bekannte Shooter-Highlights aus dem Jahr 2026.',
+    kind: 'gaming',
+    status: 'ready',
     keyChar: KEY_CHARS[8],
   },
   {
     id: 10,
-    title: 'Rätsel 10 — In Vorbereitung',
-    shortTitle: 'Rätsel 10',
-    category: 'Platzhalter · Folgt später',
-    subtitle: 'Dieser Slot ist bereits für die zehnte Rätselseite vorbereitet und schaltet Position 10 im Schlüssel frei.',
-    kind: 'placeholder',
-    status: 'upcoming',
+    title: 'Kryptowährungen & Blockchain',
+    shortTitle: 'Crypto',
+    category: 'Multiple-Choice · 8 Fragen',
+    subtitle: 'Das Finale: Beantworte 8 Fragen zu Bitcoin, Ethereum und Grundlagen rund um Kryptowährungen.',
+    kind: 'crypto',
+    status: 'ready',
     keyChar: KEY_CHARS[9],
   },
 ];
@@ -740,5 +742,204 @@ export const VINTAGE_WORDS_QUESTIONS: McqQuestion[] = [
     correctOptionId: 'a',
   },
 ];
+
+/* ==========================================================================
+   SEITE 9: GAMING & SHOOTER 2026 (5 FRAGEN, EINFACHAUSWAHL / RADIOBUTTONS)
+   ========================================================================== */
+
+export const GAMING_QUESTIONS: McqQuestion[] = [
+  {
+    id: 'gaming-1',
+    topic: 'Steuerung',
+    question:
+      'Welche vier Buchstabentasten bilden (alphabetisch sortiert) traditionell die Standard-Bewegungssteuerung in PC-Shootern?',
+    options: [
+      { id: 'a', label: 'ASDW' },
+      { id: 'b', label: 'EFGH' },
+      { id: 'c', label: 'IJKL' },
+      { id: 'd', label: 'QRTZ' },
+    ],
+    correctOptionId: 'a',
+  },
+  {
+    id: 'gaming-2',
+    topic: 'Shooter 2026 · Marathon',
+    question:
+      'Von welchem Entwicklerstudio stammt der 2026 erschienene Sci-Fi-Extraction-Shooter „Marathon“?',
+    options: [
+      { id: 'a', label: 'Valve' },
+      { id: 'b', label: 'Bungie' },
+      { id: 'c', label: 'Respawn Entertainment' },
+      { id: 'd', label: 'Ubisoft Montreal' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'gaming-3',
+    topic: 'Shooter 2026 · Gears of War: E-Day',
+    question:
+      'Wann spielt der 2026 veröffentlichte Third-Person-Shooter „Gears of War: E-Day“?',
+    options: [
+      {
+        id: 'a',
+        label: 'Als Prequel zu Beginn des Krieges gegen die Locust mit dem jungen Marcus Fenix',
+      },
+      { id: 'b', label: 'Hundert Jahre nach Gears 5 auf einer Raumstation' },
+      { id: 'c', label: 'Im Zweiten Weltkrieg an der europäischen Westfront' },
+      { id: 'd', label: 'In einer mittelalterlichen Fantasy-Welt ohne Schusswaffen' },
+    ],
+    correctOptionId: 'a',
+  },
+  {
+    id: 'gaming-4',
+    topic: 'Shooter 2026 · MOUSE: P.I. For Hire',
+    question:
+      'Welcher besondere Grafikstil macht den 2026er Indie-Shooter „MOUSE: P.I. For Hire“ unverwechselbar?',
+    options: [
+      { id: 'a', label: 'Fotorealistische Nachtsicht-Bodycam-Optik' },
+      {
+        id: 'b',
+        label: 'Klassischer 1930er-Jahre-Schwarzweiß-Zeichentrickstil (Rubber-Hose-Animation)',
+      },
+      { id: 'c', label: 'Minimalistische Voxel-Bauklötze wie in Minecraft' },
+      { id: 'd', label: 'Bunte Anime-Weltraum-Grafik' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'gaming-5',
+    topic: 'Shooter 2026 · ARC Raiders',
+    question:
+      'Welches Spielprinzip prägt den 2026 populären Sci-Fi-Shooter „ARC Raiders“?',
+    options: [
+      { id: 'a', label: 'Ein rundenbasiertes Kartenspiel ohne Schusswaffen' },
+      {
+        id: 'b',
+        label: 'Ein kooperativer PvPvE-Extraction-Shooter gegen mechanisierte Gegner',
+      },
+      { id: 'c', label: 'Ein reiner Solo-Rennspiel-Simulator' },
+      { id: 'd', label: 'Ein klassisches Text-Adventure ohne 3D-Grafik' },
+    ],
+    correctOptionId: 'b',
+  },
+];
+
+/* ==========================================================================
+   SEITE 10: CRYPTO / KRYPTOWÄHRUNGEN (8 FRAGEN, EINFACHAUSWAHL / RADIOBUTTONS)
+   ========================================================================== */
+
+export const CRYPTO_QUESTIONS: McqQuestion[] = [
+  {
+    id: 'crypto-1',
+    topic: 'Bitcoin-Erfinder',
+    question:
+      'Unter welchem Pseudonym wurde 2008 das Bitcoin-Whitepaper veröffentlicht?',
+    options: [
+      { id: 'a', label: 'Vitalik Buterin' },
+      { id: 'b', label: 'Satoshi Nakamoto' },
+      { id: 'c', label: 'Charlie Lee' },
+      { id: 'd', label: 'Nick Szabo' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'crypto-2',
+    topic: 'Maximale Menge',
+    question:
+      'Auf wie viele Einheiten ist die maximale Gesamtmenge von Bitcoin im Protokoll begrenzt?',
+    options: [
+      { id: 'a', label: '10 Millionen BTC' },
+      { id: 'b', label: '21 Millionen BTC' },
+      { id: 'c', label: '100 Millionen BTC' },
+      { id: 'd', label: 'Unbegrenzt' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'crypto-3',
+    topic: 'Smart Contracts',
+    question:
+      'Welche Kryptowährung gilt als Pionier für programmierbare „Smart Contracts“ auf der Blockchain?',
+    options: [
+      { id: 'a', label: 'Dogecoin' },
+      { id: 'b', label: 'Litecoin' },
+      { id: 'c', label: 'Ethereum' },
+      { id: 'd', label: 'Monero' },
+    ],
+    correctOptionId: 'c',
+  },
+  {
+    id: 'crypto-4',
+    topic: 'Kleinste Einheit',
+    question:
+      'Wie heißt die kleinste unteilbare Einheit eines Bitcoins (0,00000001 BTC)?',
+    options: [
+      { id: 'a', label: 'Wei' },
+      { id: 'b', label: 'Satoshi' },
+      { id: 'c', label: 'Gwei' },
+      { id: 'd', label: 'Finney' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'crypto-5',
+    topic: 'Private Key',
+    question:
+      'Wofür ist der „Private Key“ einer Krypto-Wallet entscheidend?',
+    options: [
+      { id: 'a', label: 'Er dient als öffentliche Empfangsadresse für Überweisungen.' },
+      {
+        id: 'b',
+        label: 'Er signiert Transaktionen, gewährt Zugriff auf die Coins und muss streng geheim bleiben.',
+      },
+      { id: 'c', label: 'Er wird automatisch öffentlich in der Blockchain gespeichert.' },
+      { id: 'd', label: 'Er legt den aktuellen Börsenkurs fest.' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'crypto-6',
+    topic: 'Bitcoin-Halving',
+    question:
+      'Was passiert etwa alle vier Jahre beim sogenannten „Bitcoin-Halving“?',
+    options: [
+      { id: 'a', label: 'Alle Guthaben auf Wallets werden halbiert.' },
+      { id: 'b', label: 'Die Blockbelohnung für Miner pro neuem Block wird halbiert.' },
+      { id: 'c', label: 'Die Anzahl der Transaktionen pro Sekunde wird verdoppelt.' },
+      { id: 'd', label: 'Der Kurs wird automatisch um 50 % reduziert.' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'crypto-7',
+    topic: 'Stablecoins',
+    question:
+      'Was zeichnet sogenannte „Stablecoins“ (z. B. USDC oder EURC) aus?',
+    options: [
+      { id: 'a', label: 'Sie lassen sich nur offline auf USB-Sticks nutzen.' },
+      {
+        id: 'b',
+        label: 'Ihr Wert ist an einen stabilen Referenzwert wie den US-Dollar oder Euro gekoppelt.',
+      },
+      { id: 'c', label: 'Sie verlangen grundsätzlich keinerlei Netzwerkgebühren.' },
+      { id: 'd', label: 'Sie werden ausschließlich durch Mining mit Grafikkarten erzeugt.' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'crypto-8',
+    topic: 'Konsensmechanismus',
+    question:
+      'Durch welchen stromsparenden Mechanismus validiert Ethereum seit dem „Merge“ neue Blöcke?',
+    options: [
+      { id: 'a', label: 'Proof of Work (Mining)' },
+      { id: 'b', label: 'Proof of Stake (Staking)' },
+      { id: 'c', label: 'Proof of Print' },
+      { id: 'd', label: 'Proof of Bandwidth' },
+    ],
+    correctOptionId: 'b',
+  },
+];
+
 
 

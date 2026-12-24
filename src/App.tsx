@@ -13,6 +13,8 @@ import {
   YES_NO_2025_2026_QUESTIONS,
   YOUTH_WORDS_QUESTIONS,
   VINTAGE_WORDS_QUESTIONS,
+  GAMING_QUESTIONS,
+  CRYPTO_QUESTIONS,
 } from './config/puzzles';
 import {
   formatCountdown,
@@ -290,6 +292,40 @@ export default function App() {
             />
           )}
 
+          {activePage.kind === 'gaming' && (
+            <TechMcqQuiz
+              key={activePage.id}
+              pageId={activePage.id}
+              keyChar={activePage.keyChar}
+              solved={activeSolved}
+              questions={GAMING_QUESTIONS}
+              draft={state.drafts.mcq}
+              attemptStatus={activeAttemptStatus}
+              onSelectOption={updateMcqDraft}
+              onSubmitAttempt={(isCorrect) =>
+                recordAttempt(activePage.id, isCorrect)
+              }
+              onGoToNextPage={handleGoToNextPage}
+            />
+          )}
+
+          {activePage.kind === 'crypto' && (
+            <TechMcqQuiz
+              key={activePage.id}
+              pageId={activePage.id}
+              keyChar={activePage.keyChar}
+              solved={activeSolved}
+              questions={CRYPTO_QUESTIONS}
+              draft={state.drafts.mcq}
+              attemptStatus={activeAttemptStatus}
+              onSelectOption={updateMcqDraft}
+              onSubmitAttempt={(isCorrect) =>
+                recordAttempt(activePage.id, isCorrect)
+              }
+              onGoToNextPage={handleGoToNextPage}
+            />
+          )}
+
           {activePage.kind === 'placeholder' && (
             <PlaceholderPage
               page={activePage}
@@ -307,7 +343,9 @@ export default function App() {
             gespeichert.
           </span>
           <span className="tabular-nums">
-            {readyCount} Seiten aktiv · {upcomingCount} Seiten vorbereitet
+            {upcomingCount === 0
+              ? `Alle ${readyCount} Seiten aktiv`
+              : `${readyCount} Seiten aktiv · ${upcomingCount} Seiten vorbereitet`}
           </span>
         </div>
       </footer>
