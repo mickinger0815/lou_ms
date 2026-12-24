@@ -19,6 +19,7 @@ export type PuzzleKind =
   | 'yesno'
   | 'youth'
   | 'instant'
+  | 'vintage'
   | 'placeholder';
 
 export interface PuzzlePageConfig {
@@ -107,12 +108,12 @@ export const PUZZLE_PAGES: PuzzlePageConfig[] = [
   },
   {
     id: 8,
-    title: 'Rätsel 08 — In Vorbereitung',
-    shortTitle: 'Rätsel 08',
-    category: 'Platzhalter · Folgt später',
-    subtitle: 'Dieser Slot ist bereits für die achte Rätselseite vorbereitet und schaltet Position 8 im Schlüssel frei.',
-    kind: 'placeholder',
-    status: 'upcoming',
+    title: 'Vergessene Wörter von früher',
+    shortTitle: 'Alte Wörter',
+    category: 'Multiple-Choice · 7 Fragen',
+    subtitle: 'Das Gegenstück zu den Jugendwörtern: Kennst du noch die Bedeutung dieser Ausdrücke aus der Zeit vor 1980?',
+    kind: 'vintage',
+    status: 'ready',
     keyChar: KEY_CHARS[7],
   },
   {
@@ -655,4 +656,89 @@ export const YOUTH_WORDS_QUESTIONS: McqQuestion[] = [
     correctOptionId: 'b',
   },
 ];
+
+/* ==========================================================================
+   SEITE 8: VERGESSENE WÖRTER VON FRÜHER (7 FRAGEN, JE 3 RADIOBUTTONS)
+   ========================================================================== */
+
+export const VINTAGE_WORDS_QUESTIONS: McqQuestion[] = [
+  {
+    id: 'alt-1',
+    topic: 'Alltag früher',
+    question: 'Was bezeichnete man früher mit dem Wort „Trottoir“?',
+    options: [
+      { id: 'a', label: 'Einen befestigten Gehweg bzw. Bürgersteig neben der Straße' },
+      { id: 'b', label: 'Einen kleinen Handwagen zum Transport von Kohlen' },
+      { id: 'c', label: 'Einen überdachten Vorraum vor dem Hauseingang' },
+    ],
+    correctOptionId: 'a',
+  },
+  {
+    id: 'alt-2',
+    topic: 'Umgangssprache',
+    question: 'Was tat man früher, wenn man miteinander „poussierte“?',
+    options: [
+      { id: 'a', label: 'Man stritt sich lautstark über politische Themen' },
+      { id: 'b', label: 'Man flirtete miteinander oder bandelte romantisch an' },
+      { id: 'c', label: 'Man spielte ein Kartenspiel im Gasthaus' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'alt-3',
+    topic: 'Verkehr früher',
+    question: 'Wofür stand früher der Begriff „Droschke“?',
+    options: [
+      { id: 'a', label: 'Eine schwere gusseiserne Bratpfanne' },
+      { id: 'b', label: 'Ein einfaches Klappbett für Gäste' },
+      { id: 'c', label: 'Eine Pferdekutsche zur Personenbeförderung bzw. ein frühes Taxi' },
+    ],
+    correctOptionId: 'c',
+  },
+  {
+    id: 'alt-4',
+    topic: 'Umgangssprache',
+    question: 'Was war gemeint, wenn jemand etwas als „knorke“ lobte?',
+    options: [
+      { id: 'a', label: 'Etwas ist ausgezeichnet, großartig oder prima' },
+      { id: 'b', label: 'Etwas ist trocken, hart und kaum noch genießbar' },
+      { id: 'c', label: 'Etwas ist altmodisch und aus der Mode gekommen' },
+    ],
+    correctOptionId: 'a',
+  },
+  {
+    id: 'alt-5',
+    topic: 'Freizeit',
+    question: 'Was bedeutete der Ausdruck, jemand habe ein bestimmtes „Steckenpferd“?',
+    options: [
+      { id: 'a', label: 'Eine besonders anstrengende Pflichtaufgabe im Beruf' },
+      { id: 'b', label: 'Eine Lieblingsbeschäftigung bzw. ein leidenschaftliches Hobby' },
+      { id: 'c', label: 'Ein wiederkehrendes Missgeschick im Haushalt' },
+    ],
+    correctOptionId: 'b',
+  },
+  {
+    id: 'alt-6',
+    topic: 'Umgangssprache',
+    question: 'Welche Bedeutung hatte das Wort „dufte“ in der früheren Umgangssprache?',
+    options: [
+      { id: 'a', label: 'Stark parfümiert oder nach Blumen riechend' },
+      { id: 'b', label: 'Müde, erschöpft und abgespannt' },
+      { id: 'c', label: 'Toll, klasse oder hervorragend' },
+    ],
+    correctOptionId: 'c',
+  },
+  {
+    id: 'alt-7',
+    topic: 'Umgangssprache',
+    question: 'Wann sprach man früher von „Kokolores“?',
+    options: [
+      { id: 'a', label: 'Bei Unsinn, Humbug oder unnötigem Quatsch' },
+      { id: 'b', label: 'Bei einem festlichen Umzug am Sonntag' },
+      { id: 'c', label: 'Bei besonders buntem Zuckergebäck auf dem Jahrmarkt' },
+    ],
+    correctOptionId: 'a',
+  },
+];
+
 

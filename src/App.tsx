@@ -12,6 +12,7 @@ import {
   TENERIFFA_QUESTIONS,
   YES_NO_2025_2026_QUESTIONS,
   YOUTH_WORDS_QUESTIONS,
+  VINTAGE_WORDS_QUESTIONS,
 } from './config/puzzles';
 import {
   formatCountdown,
@@ -268,6 +269,23 @@ export default function App() {
               keyChar={activePage.keyChar}
               solved={activeSolved}
               onSolve={() => recordAttempt(activePage.id, true)}
+              onGoToNextPage={handleGoToNextPage}
+            />
+          )}
+
+          {activePage.kind === 'vintage' && (
+            <TechMcqQuiz
+              key={activePage.id}
+              pageId={activePage.id}
+              keyChar={activePage.keyChar}
+              solved={activeSolved}
+              questions={VINTAGE_WORDS_QUESTIONS}
+              draft={state.drafts.mcq}
+              attemptStatus={activeAttemptStatus}
+              onSelectOption={updateMcqDraft}
+              onSubmitAttempt={(isCorrect) =>
+                recordAttempt(activePage.id, isCorrect)
+              }
               onGoToNextPage={handleGoToNextPage}
             />
           )}
